@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaltura Organization Structure</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;600;700&family=Poppins:wght@700&display=swap">
+<style>
+/* Layout: one left-aligned column; the schema drawn as a branching tree, then the layer map and open questions. */
+:root {
+  --bg: #FFFFFF;
+  --panel: #EAF4FC;
+  --fg: #36454F;
+  --muted: #68737B;
+  --heading: #0021A5;
+  --accent: #FA4616;
+  --line: #CDD1D3;
+  --root-bg: #0021A5;
+  --root-fg: #FFFFFF;
+  --chip-bg: #FFFFFF;
+  --pill-fg: #002657;
+  --ready: #D3E0D0;
+  --needs: #FFF0C3;
+  --decide: #C1DCF8;
+  --font-heading: 'Poppins', 'Montserrat', 'Segoe UI', sans-serif;
+  --font-body: 'IBM Plex Sans', 'Source Sans 3', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #002657; --panel: #1A3C68; --fg: #FFFFFF; --muted: #EAF4FC;
+    --heading: #FFFFFF; --accent: #FA4616; --line: #405C81;
+    --root-bg: #0573E1; --root-fg: #FFFFFF; --chip-bg: #002657;
+    --pill-fg: #002657; --ready: #D3E0D0; --needs: #FFF0C3; --decide: #C1DCF8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #002657; --panel: #1A3C68; --fg: #FFFFFF; --muted: #EAF4FC;
+  --heading: #FFFFFF; --accent: #FA4616; --line: #405C81;
+  --root-bg: #0573E1; --root-fg: #FFFFFF; --chip-bg: #002657;
+  --pill-fg: #002657; --ready: #D3E0D0; --needs: #FFF0C3; --decide: #C1DCF8;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.org {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--heading);
+  margin: 0 0 20px;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+h1, h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--heading);
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.2;
+}
+h1 { font-size: 34px; }
+h2 { font-size: 24px; }
+h1::after, h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  background: var(--accent);
+  margin-top: 12px;
+}
+.lede { max-width: 65ch; margin: 18px 0 0; }
+.sub { max-width: 65ch; margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.legend li { display: flex; align-items: center; gap: 8px; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pill-fg);
+  white-space: nowrap;
+}
+.pill::before { font-size: 11px; line-height: 1; }
+.pill.ready { background: var(--ready); }
+.pill.ready::before { content: "\25CF"; }
+.pill.needs { background: var(--needs); }
+.pill.needs::before { content: "\25D0"; }
+.pill.decide { background: var(--decide); }
+.pill.decide::before { content: "\25CB"; }
+
+/* Tree */
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+.tree ul { padding-left: 38px; }
+.tree li { position: relative; padding-top: 14px; }
+.tree ul > li::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 0;
+  width: 18px;
+  height: 34px;
+  border-left: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  border-bottom-left-radius: 8px;
+}
+.tree ul > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--line);
+}
+.tree > li { padding-top: 0; }
+
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--root-bg);
+  color: var(--root-fg);
+  padding: 12px 18px;
+  border-radius: 8px;
+  max-width: 100%;
+}
+.root strong { font-family: var(--font-heading); font-size: 18px; }
+.root span { font-size: 13px; }
+
+.group {
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-width: 0;
+}
+.group .eyebrow { margin: 0; }
+.group p { margin: 2px 0 0; font-size: 14px; color: var(--fg); }
+
+.field { min-width: 0; padding-top: 4px; }
+.field-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.field-name { font-weight: 700; font-size: 16px; color: var(--fg); }
+.sys {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.values li {
+  position: static;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--chip-bg);
+  font-size: 13px;
+}
+.values li::before, .values li::after { content: none !important; display: none; }
+.values li.more { border-style: dashed; color: var(--muted); }
+.note { margin: 8px 0 0; font-size: 14px; color: var(--muted); max-width: 60ch; }
+
+/* Table */
+.scroll { overflow-x: auto; margin-top: 20px; }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+td:first-child { font-weight: 700; }
+tr.outside td { background: var(--panel); }
+
+.questions { margin: 20px 0 0; padding-left: 20px; max-width: 65ch; display: flex; flex-direction: column; gap: 10px; }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+section > .tree { margin-top: 24px; }
+.cat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-top: 6px; min-width: 0; }
+.cat-name { font-weight: 700; }
+.meta { font-size: 13px; color: var(--muted); }
+.callout { margin: 20px 0 0; padding: 12px 16px; background: var(--panel); border-radius: 8px; font-size: 15px; max-width: 65ch; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 27px; }
+  h2 { font-size: 21px; }
+  .tree ul { padding-left: 26px; }
+  .tree ul > li::before { left: -16px; width: 12px; }
+  .tree ul > li:not(:last-child)::after { left: -16px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Kaltura organization structure</h1>
+    <p class="lede">Every video in Kaltura is organized in three ways. Categories say where it belongs, built-in fields describe it, and custom fields record the details Lastinger tracks.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Part</th><th>Question it answers</th><th>Examples</th><th>Set up in KMC under</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Categories</td><td>Which program does this video belong to?</td><td>Mathematics, Coaching</td><td>Content &gt; Categories</td></tr>
+          <tr><td>Built-in fields</td><td>What is this video called and about?</td><td>Name, Description, Tags</td><td>Nothing to set up; they come with Kaltura</td></tr>
+          <tr><td>Custom fields</td><td>Which product, course, module and audience is it for?</td><td>Product, Module Unit, Language</td><td>Settings &gt; Custom Data</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </header>
+
+  <section>
+    <p class="eyebrow">Where a video belongs</p>
+    <h2>Categories</h2>
+    <p class="lede">Each program is a category. A video can be filed under more than one, so a coaching video for math can sit in both Mathematics and Coaching.</p>
+    <ul class="tree">
+      <li>
+        <div class="root">
+          <strong>Lastinger Center</strong>
+          <span>Category tree · 12 categories</span>
+        </div>
+        <ul>
+          <li>
+            <div class="cat"><span class="cat-name">Listening Tours</span></div>
+            <ul>
+              <li><div class="cat"><span class="cat-name">2026-27 Listening Tour</span><span class="meta">1 video</span></div></li>
+            </ul>
+          </li>
+          <li>
+            <div class="cat"><span class="cat-name">Programs</span><span class="meta">grouping folder</span></div>
+            <ul>
+              <li><div class="cat"><span class="cat-name">Coaching</span></div></li>
+              <li><div class="cat"><span class="cat-name">Early Childhood</span></div></li>
+              <li><div class="cat"><span class="cat-name">Literacy</span></div></li>
+              <li>
+                <div class="cat"><span class="cat-name">Mathematics</span></div>
+                <ul>
+                  <li><div class="cat"><span class="cat-name">Math Matrix Micro-Credential (MMMC)</span><span class="meta">2 videos</span></div></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <div class="cat"><span class="cat-name">State Initiatives</span><span class="meta">grouping folder</span></div>
+            <ul>
+              <li><div class="cat"><span class="cat-name">Florida Tutoring Advantage</span></div></li>
+              <li><div class="cat"><span class="cat-name">New Worlds Reading Initiative</span></div></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <p class="callout">Under discussion: removing the two grouping folders, Programs and State Initiatives, so each program sits directly under Lastinger Center. The programs inside them would be moved up a level, not deleted.</p>
+    <p class="sub">Kaltura holds 58 other categories that MediaSpace and Brightspace created automatically, including one per Brightspace course. They are not shown here and should not be renamed, moved or deleted.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">What Kaltura provides</p>
+    <h2>Built-in fields</h2>
+    <p class="lede">Every video has these fields without any setup. They sit at the top of the video's Metadata tab, above the custom fields.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Field</th><th>What goes in it</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Name</td><td>The video's title, as learners see it in the player and in Brightspace</td><td>The only required field. A naming convention is still to be agreed.</td></tr>
+          <tr><td>Description</td><td>One or two sentences on what the video covers</td><td>Searchable</td></tr>
+          <tr><td>Tags</td><td>Keywords for specific topics</td><td>The one field where anything can be typed</td></tr>
+          <tr><td>Categories</td><td>The program or programs the video belongs to</td><td>Chosen from the category tree above</td></tr>
+          <tr><td>Reference ID</td><td>An ID from another system, such as A/V's source file name</td><td>Optional</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">Kaltura also records the entry ID, owner, creation date and duration automatically at upload.</p>
+  </section>
+
+  <section aria-label="Custom fields">
+    <p class="eyebrow">What Lastinger defined</p>
+    <h2>Custom fields: Lastinger Course Content</h2>
+    <p class="lede">These are the ten fields A/V and eLearning fill in for each video. Each one is a pick-list, so a video can only be tagged with a value that is already on the list.</p>
+    <p class="sub">Program is not one of these fields. It is set by the category the video is filed under.</p>
+    <ul class="legend" aria-label="Status key">
+      <li><span class="pill ready">Ready</span> values are set</li>
+      <li><span class="pill needs">Needs values</span> list is incomplete</li>
+      <li><span class="pill decide">To decide</span> open question for the team</li>
+    </ul>
+    <ul class="tree">
+      <li>
+        <div class="root">
+          <strong>Lastinger Course Content</strong>
+          <span>Custom schema · applies to entries · 10 fields</span>
+        </div>
+        <ul>
+
+          <li>
+            <div class="group">
+              <p class="eyebrow">Where it belongs</p>
+              <p>Places the video in a product, course and module.</p>
+            </div>
+            <ul>
+              <li>
+                <div class="field">
+                  <div class="field-head">
+                    <span class="field-name">Product</span>
+                    <span class="sys">ProgramProduct</span>
+                    <span class="pill needs">Needs values</span>
+                  </div>
+                  <ul class="values">
+                    <li>Mathematics Professional Learning</li>
+                    <li class="more">other products to add</li>
+                  </ul>
+                  <p class="note">Renamed today from Program Product. The system name keeps the old wording and is what a bulk upload file refers to.</p>
+                </div>
+              </li>
+              <li>
+                <div class="field">
+                  <div class="field-head">
+                    <span class="field-name">Course Collection</span>
+                    <span class="sys">CourseCollection</span>
+                    <span class="pill decide">To decide</span>
+                  </div>
+                  <ul class="values">
+                    <li>MM-FMP</li>
+                    <li class="more">January courses to add</li>
+                  </ul>
+                  <p class="note">The team needs to confirm whether this means one course or a group of courses.</p>
+                </div>
+              </li>
+              <li>
+                <div class="field">
+                  <div class="field-head">
+                    <span class="field-name">Module Unit</span>
+                    <span class="sys">ModuleUnit</span>
+                    <span class="pill ready">Ready</span>
+                  </div>
+                  <ul class="values">
+                    <li>Module 1</li><li>Module 2</li><li>Module 3</li><li>Module 4</li><li>Module 5</li>
+                    <li>Module 6</li><li>Module 7</li><li>Module 8</li><li>Module 9</li><li>Module 10</li>
+                  </ul>
+                  <p class="note">Records the module in the course the video was made for.</p>
+                </div>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <div class="group">
+              <p class="eyebrow">What it is</p>
+              <p>Describes the video itself, wherever it is used.</p>
+            </div>
+            <ul>
+              <li>
+                <div class="field">
+                  <div class="field-head">
+                    <span class="field-name">Subject Topic</span>
+                    <span class="sys">SubjectTopic</span>
+                    <span class="pill needs">Needs values</span>
+                  </div>
+                  <ul class="values">
+                    <li>Joyful Mathematics and Instructional Frameworks</li>
+                    <li>Mathematics Tasks</li>
+                    <li>Mathematical Connections</li>
+                    <li class="more">more math topics listed in KMC</li>
+                  </ul>
+                  <p class="note">Covers mathematics only so far. Other programs' topics are not on the list yet.</p>
+                </div>
+              </li>
+              <li>
+                <div class="field">
+                  <div class="field-head">
+                    <span class="field-name">Educational Content Type</span>
+                    <span class="sys">EducationalContentType</span>
+                    <span class="pill needs">Needs values</span>
+                  </div>
+                  <ul class="values">
+                    <li>Animation</li>
+                    <li>Example Lesson</li>
+                    <li>Instructional</li>
+                    <li>Interview</li>
+                    <li class="more">more types listed in KMC</li>
+                  </ul>
+                  <p class="note">Product managers to review whether these are the right types.</p>
+                </div>
+              </li>
+              <li>
+                <div class="field">
+                  <div class="field-head">
+                    <span class="field-name">Audience</span>
+                    <span class="sys">Audience</span>
+                    <span class="pill needs">Needs values</span>
+                  </div>
+                  <ul class="values">
+                    <li>Grade 4 Teachers</li>
+                    <li class="more">other audiences to add</li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="field">
+                  <div class="field-head">
+                    <span class="field-name">Language</span>
+                    <span class="sys">Language</span>
+                    <span class="pill ready">Ready</span>
+                  </div>
+                  <ul class="values">
+                    <li>English</li>
+                    <li>Spanish</li>
+                    <li>Haitian Creole</li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <div class="group">
+              <p class="eyebrow">How it is managed</p>
+              <p>Tracks responsibility, captioning and whether the video is still in use.</p>
+            </div>
+            <ul>
+              <li>
+                <div class="field">
+                  <div class="field-head">
+                    <span class="field-name">Content Owner</span>
+                    <span class="sys">ContentOwner</span>
+                    <span class="pill decide">To decide</span>
+                  </div>
+                  <ul class="values">
+                    <li>One individual's name</li>
+                  </ul>
+                  <p class="note">Kept for now. The team needs to decide whether it is needed and whether it lists people or teams.</p>
+                </div>
+              </li>
+              <li>
+                <div class="field">
+                  <div class="field-head">
+                    <span class="field-name">Accessibility Status</span>
+                    <span class="sys">AccessibilityStatus</span>
+                    <span class="pill ready">Ready</span>
+                  </div>
+                  <ul class="values">
+                    <li>Caption review pending</li>
+                    <li>Captions complete</li>
+                    <li>No captions</li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="field">
+                  <div class="field-head">
+                    <span class="field-name">Lifecycle Status</span>
+                    <span class="sys">LifecycleStatus</span>
+                    <span class="pill ready">Ready</span>
+                  </div>
+                  <ul class="values">
+                    <li>Active</li>
+                    <li>Under review</li>
+                    <li>Retired</li>
+                  </ul>
+                  <p class="note">Added today.</p>
+                </div>
+              </li>
+            </ul>
+          </li>
+
+        </ul>
+      </li>
+    </ul>
+    <p class="sub">The three groupings are a reading aid. In KMC the ten fields appear as one list on each video's Metadata tab. Every field holds a single value and is searchable.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">How the layers fit</p>
+    <h2>Program, product, course, module</h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Example</th><th>Recorded in</th></tr>
+        </thead>
+        <tbody>
+          <tr class="outside"><td>Program</td><td>Mathematics</td><td>Category (outside this schema)</td></tr>
+          <tr><td>Product</td><td>Mathematics Professional Learning</td><td>Product field</td></tr>
+          <tr><td>Course</td><td>MM-FMP</td><td>Course Collection field</td></tr>
+          <tr><td>Module</td><td>Module 3</td><td>Module Unit field</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">For the product managers' meeting</p>
+    <h2>Questions that fill the gaps</h2>
+    <ul class="questions">
+      <li>What products does each program offer, and what should each be called?</li>
+      <li>What does Course Collection mean, and which courses run in January?</li>
+      <li>Who are the audiences, and at what level of detail: Grade 4 Teachers, or Teachers?</li>
+      <li>Is Content Owner useful, and if so does it name a person or a team?</li>
+      <li>Are the content types the right ones, and what topics do programs other than mathematics need?</li>
+      <li>Can the separate one-field "Lastinger Learning" schema be retired, now that program is set by category?</li>
+    </ul>
+  </section>
+
+  <footer>Reflects categories and fields as configured in KMC on December 2, 2026. Values can be added to any list later without affecting videos already tagged.</footer>
+
+</div>
+</body>
+</html>
