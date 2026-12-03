@@ -254,6 +254,17 @@ h3 { font-family: var(--font-heading); font-weight: 700; font-size: 17px; color:
 h3 + .scroll { margin-top: 8px; }
 .d-frame { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 5; }
 .connect { margin: 20px 0 0; padding-left: 20px; max-width: 65ch; display: flex; flex-direction: column; gap: 10px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav-inner { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; }
+.nav a { display: block; padding: 13px 0 10px; font-size: 14px; font-weight: 600; color: var(--fg); text-decoration: none; border-bottom: 3px solid transparent; }
+.nav a:hover, .nav a:focus-visible, .nav a[aria-current="true"] { color: var(--heading); border-bottom-color: var(--accent); }
+.nav-group { display: flex; gap: 16px; padding: 0 18px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.nav a.nav-sub { font-weight: 400; color: var(--muted); }
+td a.jump { color: var(--heading); }
+section[id] { scroll-margin-top: 68px; }
 section > .tree { margin-top: 24px; }
 .cat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-top: 6px; min-width: 0; }
 .cat-name { font-weight: 700; }
@@ -270,6 +281,32 @@ section > .tree { margin-top: 24px; }
 </style>
 </head>
 <body>
+<nav class="nav" aria-label="Sections">
+  <div class="nav-inner">
+    <a href="#how-it-connects">How it connects</a>
+    <span class="nav-group">
+      <a href="#video-organization">Video organization</a>
+      <a class="nav-sub" href="#categories">Categories</a>
+      <a class="nav-sub" href="#built-in-fields">Built-in fields</a>
+      <a class="nav-sub" href="#custom-fields">Custom fields</a>
+    </span>
+    <a href="#layers">Layers</a>
+    <a href="#questions">Questions</a>
+  </div>
+</nav>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark() {
+    var current = 0;
+    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= 90) current = i; });
+    links.forEach(function (a, i) { if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+});
+</script>
 <div class="page">
 
   <header>
@@ -277,7 +314,7 @@ section > .tree { margin-top: 24px; }
     <p class="lede">A guide to where Lastinger's videos live in Kaltura, how people reach them, and how they are organized.</p>
   </header>
 
-  <section>
+  <section id="how-it-connects">
     <p class="eyebrow">How the pieces connect</p>
     <h2>One library, three ways in</h2>
     <p class="lede">Think of a store. The Kaltura media library is the stockroom, holding every video Lastinger owns. KMC is the staff door into the stockroom. MediaSpace is the shop floor, where visitors see what staff have put on display. Brightspace is a second shop floor, inside each course.</p>
@@ -376,8 +413,8 @@ section > .tree { margin-top: 24px; }
     </ul>
   </section>
 
-  <section>
-    <p class="eyebrow">How a video is organized</p>
+  <section id="video-organization">
+    <p class="eyebrow">Video organization</p>
     <h2>Three ways to organize a video</h2>
     <p class="lede">Every video in Kaltura is organized in three ways. Categories say where it belongs, built-in fields describe it, and custom fields record the details Lastinger tracks.</p>
     <div class="scroll">
@@ -386,15 +423,15 @@ section > .tree { margin-top: 24px; }
           <tr><th>Part</th><th>Question it answers</th><th>Examples</th><th>Set up in KMC under</th></tr>
         </thead>
         <tbody>
-          <tr><td>Categories</td><td>Which program does this video belong to?</td><td>Mathematics, Coaching</td><td>Content &gt; Categories</td></tr>
-          <tr><td>Built-in fields</td><td>What is this video called and about?</td><td>Name, Description, Tags</td><td>Nothing to set up; they come with Kaltura</td></tr>
-          <tr><td>Custom fields</td><td>Which product, course, module and audience is it for?</td><td>Product, Module Unit, Language</td><td>Settings &gt; Custom Data</td></tr>
+          <tr><td><a class="jump" href="#categories">Categories</a></td><td>Which program does this video belong to?</td><td>Mathematics, Coaching</td><td>Content &gt; Categories</td></tr>
+          <tr><td><a class="jump" href="#built-in-fields">Built-in fields</a></td><td>What is this video called and about?</td><td>Name, Description, Tags</td><td>Nothing to set up; they come with Kaltura</td></tr>
+          <tr><td><a class="jump" href="#custom-fields">Custom fields</a></td><td>Which product, course, module and audience is it for?</td><td>Product, Module Unit, Language</td><td>Settings &gt; Custom Data</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <section>
+  <section id="categories">
     <p class="eyebrow">Where a video belongs</p>
     <h2>Categories</h2>
     <p class="lede">Each program is a category. A video can be filed under more than one, so a coaching video for math can sit in both Mathematics and Coaching.</p>
@@ -439,7 +476,7 @@ section > .tree { margin-top: 24px; }
     <p class="sub">Kaltura holds 58 other categories that MediaSpace and Brightspace created automatically, including one per Brightspace course. They are not shown here and should not be renamed, moved or deleted.</p>
   </section>
 
-  <section>
+  <section id="built-in-fields">
     <p class="eyebrow">What Kaltura provides</p>
     <h2>Built-in fields</h2>
     <p class="lede">Every video has these fields without any setup. They sit at the top of the video's Metadata tab, above the custom fields.</p>
@@ -460,7 +497,7 @@ section > .tree { margin-top: 24px; }
     <p class="sub">Kaltura also records the entry ID, owner, creation date and duration automatically at upload.</p>
   </section>
 
-  <section aria-label="Custom fields">
+  <section id="custom-fields" aria-label="Custom fields">
     <p class="eyebrow">What Lastinger defined</p>
     <h2>Custom fields: Lastinger Course Content</h2>
     <p class="lede">These are the ten fields A/V and eLearning fill in for each video. Each one is a pick-list, so a video can only be tagged with a value that is already on the list.</p>
@@ -655,7 +692,7 @@ section > .tree { margin-top: 24px; }
     <p class="sub">The three groupings are a reading aid. In KMC the ten fields appear as one list on each video's Metadata tab. Every field holds a single value and is searchable.</p>
   </section>
 
-  <section>
+  <section id="layers">
     <p class="eyebrow">How the layers fit</p>
     <h2>Program, product, course, module</h2>
     <div class="scroll">
@@ -673,7 +710,7 @@ section > .tree { margin-top: 24px; }
     </div>
   </section>
 
-  <section>
+  <section id="questions">
     <h2>Questions that fill the gaps</h2>
     <ul class="questions">
       <li>What products does each program offer, and what should each be called?</li>
