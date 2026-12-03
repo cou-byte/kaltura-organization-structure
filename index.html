@@ -411,6 +411,20 @@ document.addEventListener('DOMContentLoaded', function () {
       <li><strong>Signing in.</strong> All three use UF single sign-on. KMC lets in only the people who have been assigned as admins.</li>
       <li><strong>Where the setup happens.</strong> Categories and fields are set up in KMC and apply everywhere. The rest of this page describes that setup.</li>
     </ul>
+    <h3>How designers get access to a video</h3>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Option</th><th>What the designer can do</th><th>Setup</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Co-editor</td><td>Find and embed the video. Can also change its title and details and replace its file.</td><td>Added on each video</td><td><span class="pill ready">In use</span></td></tr>
+          <tr><td>Co-publisher</td><td>Find the video and publish it to a course, without being able to change it. Whether this alone allows embedding needs a test.</td><td>Added on each video</td><td><span class="pill decide">To test</span></td></tr>
+          <tr><td>Shared Repository</td><td>Find and embed any video that A/V has published to one shared collection.</td><td>Set up once, then one step per video</td><td><span class="pill decide">To explore</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">Co-editor gives designers more access than embedding requires. The other two options would leave A/V as the only team able to change a video.</p>
   </section>
 
   <section id="video-organization">
@@ -546,7 +560,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <li>MM-FMP</li>
                     <li class="more">January courses to add</li>
                   </ul>
-                  <p class="note">The team needs to confirm whether this means one course or a group of courses.</p>
+                  <p class="note">The team needs to confirm whether this means one course or a group of courses. Either way, it records what the video was made for, not every course that uses it.</p>
                 </div>
               </li>
               <li>
@@ -690,6 +704,7 @@ document.addEventListener('DOMContentLoaded', function () {
       </li>
     </ul>
     <p class="sub">The three groupings are a reading aid. In KMC the ten fields appear as one list on each video's Metadata tab. Every field holds a single value and is searchable.</p>
+    <p class="callout">Course Collection and Module Unit describe the course a video was originally made for. They stay the same when the video is reused elsewhere. Reuse is recorded separately: when a video is embedded in a course, Kaltura files it under that course's automatic category.</p>
   </section>
 
   <section id="how-it-fits">
@@ -723,7 +738,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <tr><td>Category tree</td><td>Flatten it. Put each program directly under Lastinger Center and remove the Programs and State Initiatives folders, after confirming that no permissions or integrations depend on them.</td></tr>
           <tr><td>Product</td><td>Agree on what counts as a product, then add the values needed for Spring 2027.</td></tr>
           <tr><td>Course Collection</td><td>Clarify what it is for. If it means a single course, rename it Course.</td></tr>
-          <tr><td>Module Unit</td><td>Keep as optional. It records the module in the course the video was made for.</td></tr>
+          <tr><td>Module Unit</td><td>Keep as optional. It records the module in the course the video was made for, and stays the same if the video is reused.</td></tr>
           <tr><td>Subject Topic</td><td>Add values as each program needs them. Do not try to build a full topic list for every program now.</td></tr>
           <tr><td>Educational Content Type</td><td>Agree on a small set of types that works across all programs.</td></tr>
           <tr><td>Audience</td><td>Start broad, such as Teachers, Coaches, Tutors and School Leaders. Add detail only when there is a clear need.</td></tr>
