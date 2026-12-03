@@ -231,6 +231,29 @@ footer {
   color: var(--muted);
 }
 
+.diagram { margin: 24px 0 0; }
+.diagram .scroll { margin-top: 0; }
+.diagram svg { display: block; width: 100%; min-width: 680px; height: auto; font-family: var(--font-body); }
+.diagram figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: 65ch; }
+.d-door { fill: var(--panel); }
+.d-lib { fill: var(--root-bg); }
+.d-title { fill: var(--heading); font-family: var(--font-heading); font-weight: 700; font-size: 17px; }
+.d-text { fill: var(--fg); font-size: 13px; }
+.d-label { fill: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; }
+.d-mono { fill: var(--fg); font-family: var(--font-mono); font-size: 12px; }
+.d-lib-title { fill: var(--root-fg); font-family: var(--font-heading); font-weight: 700; font-size: 17px; }
+.d-lib-text { fill: var(--root-fg); font-size: 13px; }
+.d-line { stroke: var(--muted); stroke-width: 2; fill: none; }
+.d-head { fill: var(--muted); }
+.d-tile { fill: var(--root-fg); opacity: 0.2; }
+.d-tile-num { fill: var(--root-fg); font-size: 14px; opacity: 0.75; }
+.d-tile-on { fill: var(--bg); }
+.d-tile-on-num { fill: var(--heading); font-size: 14px; font-weight: 700; }
+.d-edge { stroke: var(--line); stroke-width: 1; }
+h3 { font-family: var(--font-heading); font-weight: 700; font-size: 17px; color: var(--heading); margin: 32px 0 0; }
+h3 + .scroll { margin-top: 8px; }
+.d-frame { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.connect { margin: 20px 0 0; padding-left: 20px; max-width: 65ch; display: flex; flex-direction: column; gap: 10px; }
 section > .tree { margin-top: 24px; }
 .cat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-top: 6px; min-width: 0; }
 .cat-name { font-weight: 700; }
@@ -251,6 +274,111 @@ section > .tree { margin-top: 24px; }
 
   <header>
     <h1>Kaltura organization structure</h1>
+    <p class="lede">A guide to where Lastinger's videos live in Kaltura, how people reach them, and how they are organized.</p>
+  </header>
+
+  <section>
+    <p class="eyebrow">How the pieces connect</p>
+    <h2>One library, three ways in</h2>
+    <p class="lede">Think of a store. The Kaltura media library is the stockroom, holding every video Lastinger owns. KMC is the staff door into the stockroom. MediaSpace is the shop floor, where visitors see what staff have put on display. Brightspace is a second shop floor, inside each course.</p>
+    <figure class="diagram">
+      <div class="scroll">
+        <svg viewBox="0 0 840 460" role="img" aria-label="KMC opens onto the whole Kaltura media library of twelve videos. MediaSpace shows only videos 2, 5 and 9, and a Brightspace course shows only videos 5, 7 and 11, which are the ones published to each.">
+          <defs>
+            <marker id="kos-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path class="d-head" d="M0 0L10 5L0 10z"/>
+            </marker>
+          </defs>
+
+          <rect class="d-door" x="10" y="10" width="380" height="92" rx="8"/>
+          <text class="d-title" x="28" y="42">KMC</text>
+          <text class="d-text" x="28" y="64">The staff door: admins see and manage every video</text>
+          <text class="d-mono" x="28" y="86">kmc.kaltura.com</text>
+
+          <line class="d-line" x1="200" y1="102" x2="200" y2="144" marker-end="url(#kos-arrow)"/>
+          <text class="d-text" x="214" y="128">upload, label, sort</text>
+
+          <rect class="d-lib" x="10" y="150" width="380" height="300" rx="8"/>
+          <text class="d-lib-title" x="36" y="184">Kaltura media library</text>
+          <text class="d-lib-text" x="36" y="208">The stockroom: every video, one copy each</text>
+
+          <rect class="d-tile" x="36" y="236" width="70" height="48" rx="6"/><text class="d-tile-num" x="71" y="265" text-anchor="middle">1</text>
+          <rect class="d-tile-on" x="122" y="236" width="70" height="48" rx="6"/><text class="d-tile-on-num" x="157" y="265" text-anchor="middle">2</text>
+          <rect class="d-tile" x="208" y="236" width="70" height="48" rx="6"/><text class="d-tile-num" x="243" y="265" text-anchor="middle">3</text>
+          <rect class="d-tile" x="294" y="236" width="70" height="48" rx="6"/><text class="d-tile-num" x="329" y="265" text-anchor="middle">4</text>
+          <rect class="d-tile-on" x="36" y="300" width="70" height="48" rx="6"/><text class="d-tile-on-num" x="71" y="329" text-anchor="middle">5</text>
+          <rect class="d-tile" x="122" y="300" width="70" height="48" rx="6"/><text class="d-tile-num" x="157" y="329" text-anchor="middle">6</text>
+          <rect class="d-tile-on" x="208" y="300" width="70" height="48" rx="6"/><text class="d-tile-on-num" x="243" y="329" text-anchor="middle">7</text>
+          <rect class="d-tile" x="294" y="300" width="70" height="48" rx="6"/><text class="d-tile-num" x="329" y="329" text-anchor="middle">8</text>
+          <rect class="d-tile-on" x="36" y="364" width="70" height="48" rx="6"/><text class="d-tile-on-num" x="71" y="393" text-anchor="middle">9</text>
+          <rect class="d-tile" x="122" y="364" width="70" height="48" rx="6"/><text class="d-tile-num" x="157" y="393" text-anchor="middle">10</text>
+          <rect class="d-tile-on" x="208" y="364" width="70" height="48" rx="6"/><text class="d-tile-on-num" x="243" y="393" text-anchor="middle">11</text>
+          <rect class="d-tile" x="294" y="364" width="70" height="48" rx="6"/><text class="d-tile-num" x="329" y="393" text-anchor="middle">12</text>
+
+          <line class="d-line" x1="390" y1="217" x2="522" y2="217" marker-end="url(#kos-arrow)"/>
+          <text class="d-text" x="458" y="205" text-anchor="middle">published</text>
+          <line class="d-line" x1="390" y1="383" x2="522" y2="383" marker-end="url(#kos-arrow)"/>
+          <text class="d-text" x="458" y="371" text-anchor="middle">published</text>
+          <text class="d-text" x="458" y="403" text-anchor="middle">or embedded</text>
+
+          <rect class="d-door" x="530" y="150" width="300" height="134" rx="8"/>
+          <text class="d-title" x="548" y="182">MediaSpace</text>
+          <text class="d-text" x="548" y="204">The shop floor, open to all staff</text>
+          <text class="d-mono" x="548" y="224">media.lastinger.ufl.edu</text>
+          <rect class="d-tile-on d-edge" x="548" y="240" width="60" height="30" rx="5"/><text class="d-tile-on-num" x="578" y="260" text-anchor="middle">2</text>
+          <rect class="d-tile-on d-edge" x="618" y="240" width="60" height="30" rx="5"/><text class="d-tile-on-num" x="648" y="260" text-anchor="middle">5</text>
+          <rect class="d-tile-on d-edge" x="688" y="240" width="60" height="30" rx="5"/><text class="d-tile-on-num" x="718" y="260" text-anchor="middle">9</text>
+
+          <rect class="d-door" x="530" y="316" width="300" height="134" rx="8"/>
+          <text class="d-title" x="548" y="348">Brightspace</text>
+          <text class="d-text" x="548" y="370">A second shop floor, inside each course</text>
+          <text class="d-text" x="548" y="390">My Media and Media Gallery</text>
+          <rect class="d-tile-on d-edge" x="548" y="406" width="60" height="30" rx="5"/><text class="d-tile-on-num" x="578" y="426" text-anchor="middle">5</text>
+          <rect class="d-tile-on d-edge" x="618" y="406" width="60" height="30" rx="5"/><text class="d-tile-on-num" x="648" y="426" text-anchor="middle">7</text>
+          <rect class="d-tile-on d-edge" x="688" y="406" width="60" height="30" rx="5"/><text class="d-tile-on-num" x="718" y="426" text-anchor="middle">11</text>
+        </svg>
+      </div>
+      <figcaption>The library here holds twelve videos. KMC reaches all of them. MediaSpace and a Brightspace course each show only the videos published there. Video 5 is on display in both, and it is still one video, not two copies.</figcaption>
+    </figure>
+    <h3>KMC and MediaSpace side by side</h3>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th></th><th>KMC</th><th>MediaSpace</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Who signs in</td><td>Admins</td><td>Any staff member</td></tr>
+          <tr><td>What you see</td><td>Every video in the account</td><td>Your own videos, plus what is on display</td></tr>
+          <tr><td>What you manage</td><td>Anyone's videos, the categories, the custom fields</td><td>Only your own videos</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>What people do in each place</h3>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Place</th><th>What it is</th><th>What people do there</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>KMC</td><td>The admin console</td><td>Upload videos, file them in categories, fill in their fields, and set who can edit them</td></tr>
+          <tr><td>MediaSpace</td><td>The video portal</td><td>Search, browse and watch videos outside a course</td></tr>
+          <tr><td>Brightspace: My Media</td><td>A person's own list of videos</td><td>See the videos they own or co-edit. Only people who can edit a course, such as the eLearning designers, can embed them in course content.</td></tr>
+          <tr><td>Brightspace: Media Gallery</td><td>A course's shelf of videos</td><td>Watch and interact with the videos published to that course</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="connect">
+      <li><strong>One copy.</strong> A video that plays in MediaSpace or in a Brightspace course is the same one stored in the library. Change its title or replace its file once, and every place shows the change.</li>
+      <li><strong>Nothing appears on its own.</strong> Uploading a video in KMC puts it in the library and nowhere else. It shows in MediaSpace once it is published to a MediaSpace gallery or channel, and in a course once it is published to that course's Media Gallery or embedded in its content. Until then only its owner and co-editors can see it, under My Media.</li>
+      <li><strong>The Lastinger path.</strong> A/V Production uploads a video in KMC and adds the eLearning designers as co-editors. The designers then find it under My Media in Brightspace and embed it in the course.</li>
+      <li><strong>Signing in.</strong> All three use UF single sign-on. KMC lets in only the people who have been assigned as admins.</li>
+      <li><strong>Where the setup happens.</strong> Categories and fields are set up in KMC and apply everywhere. The rest of this page describes that setup.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">How a video is organized</p>
+    <h2>Three ways to organize a video</h2>
     <p class="lede">Every video in Kaltura is organized in three ways. Categories say where it belongs, built-in fields describe it, and custom fields record the details Lastinger tracks.</p>
     <div class="scroll">
       <table>
@@ -264,7 +392,7 @@ section > .tree { margin-top: 24px; }
         </tbody>
       </table>
     </div>
-  </header>
+  </section>
 
   <section>
     <p class="eyebrow">Where a video belongs</p>
