@@ -263,7 +263,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav a:hover, .nav a:focus-visible, .nav a[aria-current="true"] { color: var(--heading); border-bottom-color: var(--accent); }
 .nav-group { display: flex; gap: 16px; padding: 0 18px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
 .nav a.nav-sub { font-weight: 400; color: var(--muted); }
-td a.jump { color: var(--heading); }
+a.jump { color: var(--heading); }
 section[id] { scroll-margin-top: 68px; }
 section > .tree { margin-top: 24px; }
 .cat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-top: 6px; min-width: 0; }
@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <section id="how-it-connects">
     <p class="eyebrow">How the pieces connect</p>
     <h2>One library, three ways in</h2>
-    <p class="lede">Think of a store. The Kaltura media library is the stockroom, holding every video Lastinger owns. KMC is the staff door into the stockroom. MediaSpace is the shop floor, where visitors see what staff have put on display. Brightspace is a second shop floor, inside each course.</p>
+    <p class="lede">Think of a store. The Kaltura media library is the stockroom, holding every video Lastinger owns. KMC is the staff door into the stockroom. MediaSpace is the shop floor, where visitors see what staff have put on display. Brightspace is a second shop floor, inside each course. KMC is the screen admins use to manage the library. It is not the library itself.</p>
     <figure class="diagram">
       <div class="scroll">
         <svg viewBox="0 0 840 460" role="img" aria-label="KMC opens onto the whole Kaltura media library of twelve videos. MediaSpace shows only videos 2, 5 and 9, and a Brightspace course shows only videos 5, 7 and 11, which are the ones published to each.">
@@ -385,8 +385,8 @@ document.addEventListener('DOMContentLoaded', function () {
         </thead>
         <tbody>
           <tr><td>Who signs in</td><td>Admins</td><td>Any staff member</td></tr>
-          <tr><td>What you see</td><td>Every video in the account</td><td>Your own videos, plus what is on display</td></tr>
-          <tr><td>What you manage</td><td>Anyone's videos, the categories, the custom fields</td><td>Only your own videos</td></tr>
+          <tr><td>What you see</td><td>Every video in the account</td><td>Your own videos, videos shared with you, and what is on display</td></tr>
+          <tr><td>What you manage</td><td>Anyone's videos, the categories, the custom fields</td><td>Your own videos, and videos shared with you</td></tr>
         </tbody>
       </table>
     </div>
@@ -406,7 +406,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
     <ul class="connect">
       <li><strong>One copy.</strong> A video that plays in MediaSpace or in a Brightspace course is the same one stored in the library. Change its title or replace its file once, and every place shows the change.</li>
-      <li><strong>Nothing appears on its own.</strong> Uploading a video in KMC puts it in the library and nowhere else. It shows in MediaSpace once it is published to a MediaSpace gallery or channel, and in a course once it is published to that course's Media Gallery or embedded in its content. Until then only its owner and co-editors can see it, under My Media.</li>
+      <li><strong>Nothing appears on its own.</strong> Uploading a video in KMC puts it in the library and nowhere else. It shows in MediaSpace once it is published to a MediaSpace gallery or channel, and in a course once it is published to that course's Media Gallery or embedded in its content. Until then only its owner and the people it has been shared with can see it, under My Media.</li>
       <li><strong>The Lastinger path.</strong> A/V Production uploads a video in KMC and adds the eLearning designers as co-editors. The designers then find it under My Media in Brightspace and embed it in the course.</li>
       <li><strong>Signing in.</strong> All three use UF single sign-on. KMC lets in only the people who have been assigned as admins.</li>
       <li><strong>Where the setup happens.</strong> Categories and fields are set up in KMC and apply everywhere. The rest of this page describes that setup.</li>
@@ -437,7 +437,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <tr><th>Part</th><th>Question it answers</th><th>Examples</th><th>Set up in KMC under</th></tr>
         </thead>
         <tbody>
-          <tr><td><a class="jump" href="#categories">Categories</a></td><td>Which program does this video belong to?</td><td>Mathematics, Coaching</td><td>Content &gt; Categories</td></tr>
+          <tr><td><a class="jump" href="#categories">Categories</a></td><td>Which program or content area does this video belong to?</td><td>Mathematics, Coaching</td><td>Content &gt; Categories</td></tr>
           <tr><td><a class="jump" href="#built-in-fields">Built-in fields</a></td><td>What is this video called and about?</td><td>Name, Description, Tags</td><td>Nothing to set up; they come with Kaltura</td></tr>
           <tr><td><a class="jump" href="#custom-fields">Custom fields</a></td><td>Which product, course, module and audience is it for?</td><td>Product, Module Unit, Language</td><td>Settings &gt; Custom Data</td></tr>
         </tbody>
@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <section id="categories">
     <p class="eyebrow">Where a video belongs</p>
     <h2>Categories</h2>
-    <p class="lede">Each program is a category. A video can be filed under more than one, so a coaching video for math can sit in both Mathematics and Coaching.</p>
+    <p class="lede">Lastinger's categories stand for programs and major content areas, such as Mathematics or Listening Tours. A/V chooses a video's category at upload. A video can be filed under more than one, so a coaching video for math can sit in both Mathematics and Coaching.</p>
     <ul class="tree">
       <li>
         <div class="root">
@@ -487,7 +487,19 @@ document.addEventListener('DOMContentLoaded', function () {
       </li>
     </ul>
     <p class="callout">Under discussion: removing the two grouping folders, Programs and State Initiatives, so each program sits directly under Lastinger Center. The programs inside them would be moved up a level, not deleted.</p>
-    <p class="sub">Kaltura holds 58 other categories that MediaSpace and Brightspace created automatically, including one per Brightspace course. They are not shown here and should not be renamed, moved or deleted.</p>
+    <h3>Two kinds of categories</h3>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Kind</th><th>What each one stands for</th><th>Who sets it on a video</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lastinger categories</td><td>A program or content area, as in the tree above</td><td>A/V, by hand, at upload</td></tr>
+          <tr><td>System categories</td><td>A Brightspace course, or a part of MediaSpace</td><td>Kaltura, automatically</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">On this page, "category" on its own means a Lastinger category. Kaltura holds 58 system categories today, including one for each Brightspace course that uses Kaltura. They are not shown in the tree and should not be renamed, moved or deleted.</p>
   </section>
 
   <section id="built-in-fields">
@@ -704,7 +716,7 @@ document.addEventListener('DOMContentLoaded', function () {
       </li>
     </ul>
     <p class="sub">The three groupings are a reading aid. In KMC the ten fields appear as one list on each video's Metadata tab. Every field holds a single value and is searchable.</p>
-    <p class="callout">Course Collection and Module Unit describe the course a video was originally made for. They stay the same when the video is reused elsewhere. Reuse is recorded separately: when a video is embedded in a course, Kaltura files it under that course's automatic category.</p>
+    <p class="callout">Course Collection and Module Unit record the course and module a video was first made for. Fill them in once at upload. They do not change if the video is later used in another course. <a class="jump" href="#how-it-fits">See the example under How it fits.</a></p>
   </section>
 
   <section id="how-it-fits">
@@ -723,6 +735,22 @@ document.addEventListener('DOMContentLoaded', function () {
         </tbody>
       </table>
     </div>
+    <h3>What happens when a video is reused</h3>
+    <p class="lede">Take one example: a video on fractions, made for Module 3 of the MM-FMP course and later also used in a coaching course.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th></th><th>At upload</th><th>After it is embedded in MM-FMP</th><th>After it is also used in a coaching course</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Category, chosen by A/V</td><td>Mathematics</td><td>Mathematics</td><td>Mathematics</td></tr>
+          <tr><td>Course Collection</td><td>MM-FMP</td><td>MM-FMP</td><td>MM-FMP</td></tr>
+          <tr><td>Module Unit</td><td>Module 3</td><td>Module 3</td><td>Module 3</td></tr>
+          <tr class="outside"><td>Course categories, added by Kaltura</td><td>None yet</td><td>MM-FMP course</td><td>MM-FMP course and the coaching course</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">Everything A/V enters stays the same. Only the last row changes, and Kaltura fills it in on its own each time the video is embedded in a course. Nobody has to keep a list of where a video is used.</p>
   </section>
 
   <section id="recommendations">
@@ -732,25 +760,26 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="scroll">
       <table>
         <thead>
-          <tr><th>Item</th><th>Recommendation</th></tr>
+          <tr><th>Item</th><th>Recommendation</th><th>At upload</th></tr>
         </thead>
         <tbody>
-          <tr><td>Category tree</td><td>Flatten it. Put each program directly under Lastinger Center and remove the Programs and State Initiatives folders, after confirming that no permissions or integrations depend on them.</td></tr>
-          <tr><td>Product</td><td>Agree on what counts as a product, then add the values needed for Spring 2027.</td></tr>
-          <tr><td>Course Collection</td><td>Clarify what it is for. If it means a single course, rename it Course.</td></tr>
-          <tr><td>Module Unit</td><td>Keep as optional. It records the module in the course the video was made for, and stays the same if the video is reused.</td></tr>
-          <tr><td>Subject Topic</td><td>Add values as each program needs them. Do not try to build a full topic list for every program now.</td></tr>
-          <tr><td>Educational Content Type</td><td>Agree on a small set of types that works across all programs.</td></tr>
-          <tr><td>Audience</td><td>Start broad, such as Teachers, Coaches, Tutors and School Leaders. Add detail only when there is a clear need.</td></tr>
-          <tr><td>Language</td><td>Keep as is.</td></tr>
-          <tr><td>Content Owner</td><td>Use a program or team, not a person's name.</td></tr>
-          <tr><td>Accessibility Status</td><td>Keep as is.</td></tr>
-          <tr><td>Lifecycle Status</td><td>Keep as is.</td></tr>
-          <tr><td>Lastinger Learning schema</td><td>Check whether any videos use it, then retire it. Program is now set by category.</td></tr>
-          <tr><td>Designer access</td><td>Keep adding eLearning designers as co-editors for now. Test whether co-publisher access or a shared repository would be enough for finding and embedding videos.</td></tr>
+          <tr><td>Category tree</td><td>Flatten it. Put each program and content area directly under Lastinger Center and remove the Programs and State Initiatives folders, after confirming that no permissions or integrations depend on them.</td><td>Required</td></tr>
+          <tr><td>Product</td><td>Agree on what counts as a product, then add the values needed for Spring 2027.</td><td>Required for course videos</td></tr>
+          <tr><td>Course Collection</td><td>Clarify what it is for. If it means a single course, rename it Original Course, so the label says it records the course a video was first made for.</td><td>Required for course videos</td></tr>
+          <tr><td>Module Unit</td><td>Rename it Original Module, for the same reason.</td><td>Optional</td></tr>
+          <tr><td>Subject Topic</td><td>Add values as each program needs them. Do not try to build a full topic list for every program now. Allow more than one topic per video.</td><td>Optional</td></tr>
+          <tr><td>Educational Content Type</td><td>Agree on a small set of types that works across all programs.</td><td>Required</td></tr>
+          <tr><td>Audience</td><td>Start broad, such as Teachers, Coaches, Tutors and School Leaders. Add detail only when there is a clear need. Allow more than one audience per video.</td><td>Optional</td></tr>
+          <tr><td>Language</td><td>Keep as is.</td><td>Required</td></tr>
+          <tr><td>Content Owner</td><td>Rename it Responsible Team and list programs or teams, not people. This also keeps it distinct from the owner Kaltura records for each video, which is the account that uploaded it.</td><td>Required</td></tr>
+          <tr><td>Accessibility Status</td><td>Keep as is.</td><td>Required</td></tr>
+          <tr><td>Lifecycle Status</td><td>Keep as is.</td><td>Required</td></tr>
+          <tr><td>Lastinger Learning schema</td><td>Check whether any videos use it, then retire it. Program is now set by category.</td><td>Not applicable</td></tr>
+          <tr><td>Designer access</td><td>Keep adding eLearning designers as co-editors for now. Test whether co-publisher access or a shared repository would be enough for finding and embedding videos.</td><td>Not applicable</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="sub">The last column proposes which items A/V must fill in before a video is uploaded. A video with no course, such as a Listening Tour recording, would leave the course fields blank.</p>
     <p class="sub">One test applies to every custom field: how will we use this information once it is collected? A field that does not help people find, reuse, report on or manage videos may not be worth filling in for every upload.</p>
   </section>
 
